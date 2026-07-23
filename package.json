@@ -1,6 +1,6 @@
 {
   "name": "@kumokodo/sitebeacon-mcp",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "MCP server for SiteBeacon — drive the AI lead-gen engine (search, analyze, enrich) from Claude Code or any MCP-capable agent.",
   "license": "MIT",
   "type": "module",

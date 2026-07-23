@@ -36,21 +36,34 @@ export function registerCrmTools(server: McpServer) {
 
   server.tool(
     "list-crm-leads",
-    "List saved CRM leads (free). Personal CRM by default; pass teamId for a team CRM. " +
-      "Optionally filter by status.",
+    "List saved CRM leads (free). Personal CRM by default; pass teamId for a team CRM. Each lead " +
+      "includes `suppressed` (the permanent do-not-contact ledger — true means they said \"no " +
+      "thanks\", and drafting/hunting is refused) and `outreach.outreachStatus` (sent | replied | " +
+      "suppressed) so an automated run can respect prior contact BEFORE acting. Filter with " +
+      "`suppressed` and/or `outreachStatus`.",
     {
       teamId: z.string().optional().describe("List a team's CRM instead of the personal one (must be a member)"),
       status: z
         .enum(["New Lead", "Contacted", "Responded", "Meeting Scheduled", "Proposal Sent", "Closed - Won", "Closed - Lost"])
         .optional()
-        .describe("Filter by pipeline status"),
+        .describe("Filter by sales-pipeline status"),
+      suppressed: z
+        .boolean()
+        .optional()
+        .describe('Do-not-contact filter: true = only suppressed ("no thanks") leads; false = only contactable leads; omit for all'),
+      outreachStatus: z
+        .enum(["sent", "replied", "suppressed"])
+        .optional()
+        .describe("Filter by per-channel send state"),
       limit: z.number().int().min(1).max(200).optional().describe("Max leads to return (default 50)"),
     },
-    async ({ teamId, status, limit }) => {
+    async ({ teamId, status, suppressed, outreachStatus, limit }) => {
       const client = getApiClient();
       const params = new URLSearchParams();
       if (teamId) params.set("teamId", teamId);
       if (status) params.set("status", status);
+      if (typeof suppressed === "boolean") params.set("suppressed", String(suppressed));
+      if (outreachStatus) params.set("outreachStatus", outreachStatus);
       if (limit) params.set("limit", String(limit));
       const qs = params.toString();
       return asText(await client.get(`/api/agent/leads${qs ? `?${qs}` : ""}`));
@@ -59,8 +72,10 @@ export function registerCrmTools(server: McpServer) {
 
   server.tool(
     "get-crm-lead",
-    "Get one saved CRM lead by leadId (free), including its outreach pipeline state: track " +
-      "routing, verified social pages from find-contact, AI-visibility verdict, and PageSpeed scores.",
+    "Get one saved CRM lead by leadId (free), including `suppressed` (permanent do-not-contact " +
+      "ledger) and its outreach pipeline state: track routing, per-channel send status " +
+      "(sent/replied/suppressed) + follow-up cadence, verified social pages from find-contact, " +
+      "AI-visibility verdict, and PageSpeed scores.",
     {
       leadId: z.string().describe("The CRM lead id (from save-lead or list-crm-leads)"),
     },
