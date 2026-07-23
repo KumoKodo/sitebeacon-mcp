@@ -17,7 +17,9 @@ export function getConfig(): Config {
   if (!_config) {
     _config = ConfigSchema.parse({
       apiKey: process.env.SITEBEACON_API_KEY,
-      apiUrl: process.env.SITEBEACON_API_URL || "https://www.sitebeacon.ai",
+      // Apex host, NOT www: Vercel 307s www → apex, and redirects strip
+      // the Authorization header, turning every call into a 401.
+      apiUrl: process.env.SITEBEACON_API_URL || "https://sitebeacon.ai",
     });
   }
   return _config;

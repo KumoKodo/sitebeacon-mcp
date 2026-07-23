@@ -1,7 +1,5 @@
 # SiteBeacon MCP Server
 
-[![npm](https://img.shields.io/npm/v/%40kumokodo%2Fsitebeacon-mcp)](https://www.npmjs.com/package/@kumokodo/sitebeacon-mcp)
-
 Drive [SiteBeacon](https://www.sitebeacon.ai)'s AI lead-gen engine from Claude Code, Claude Desktop, or any MCP-capable agent. This is a stdio MCP server that runs on your machine — every tool call hits the SiteBeacon API with your personal API key, and credits are charged exactly like web-app usage (same prices, same pools).
 
 Full developer docs: **https://www.sitebeacon.ai/developers**
@@ -48,11 +46,11 @@ That's it — ask your agent to "find 20 plumbers in Madrid with no website and 
 | Variable | Required | Default | Purpose |
 |---|---|---|---|
 | `SITEBEACON_API_KEY` | yes | — | Your personal key from Account → API keys |
-| `SITEBEACON_API_URL` | no | `https://www.sitebeacon.ai` | Override for testing |
+| `SITEBEACON_API_URL` | no | `https://sitebeacon.ai` | Override for testing (must be the apex host — www redirects strip auth) |
 
 ## REST API
 
-The MCP server is a thin wrapper over `https://www.sitebeacon.ai/api/agent/*` (`Authorization: Bearer sbk_…`) — you can call those endpoints directly from anything that speaks HTTP. Endpoint reference, credit costs, and rate limits: https://www.sitebeacon.ai/developers
+The MCP server is a thin wrapper over `https://sitebeacon.ai/api/agent/*` (`Authorization: Bearer sbk_…`) — you can call those endpoints directly from anything that speaks HTTP. Use the apex host (www 307-redirects and the redirect drops your Authorization header). Endpoint reference, credit costs, and rate limits: https://www.sitebeacon.ai/developers
 
 ## Notes
 
@@ -67,9 +65,5 @@ npm install
 npm run build   # emits dist/index.js
 npm run dev     # run from source
 ```
-
-## Releasing (maintainers)
-
-Publishing is automated via npm Trusted Publishing: bump the version in `package.json`, push, then tag `vX.Y.Z` and push the tag — `.github/workflows/publish.yml` builds and publishes with provenance.
 
 MIT © KumoKodo

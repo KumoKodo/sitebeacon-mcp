@@ -18,7 +18,9 @@ function getConfig() {
   if (!_config) {
     _config = ConfigSchema.parse({
       apiKey: process.env.SITEBEACON_API_KEY,
-      apiUrl: process.env.SITEBEACON_API_URL || "https://www.sitebeacon.ai"
+      // Apex host, NOT www: Vercel 307s www → apex, and redirects strip
+      // the Authorization header, turning every call into a 401.
+      apiUrl: process.env.SITEBEACON_API_URL || "https://sitebeacon.ai"
     });
   }
   return _config;
@@ -176,7 +178,7 @@ function registerTools(server2) {
 // src/index.ts
 var server = new McpServer({
   name: "sitebeacon",
-  version: "0.2.1"
+  version: "0.2.2"
 });
 registerTools(server);
 var transport = new StdioServerTransport();
