@@ -4,7 +4,7 @@ import { registerTools } from "./tools/index.js";
 
 const server = new McpServer({
   name: "sitebeacon",
-  version: "0.2.2",
+  version: "0.3.0",
 });
 
 registerTools(server);

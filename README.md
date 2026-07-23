@@ -12,6 +12,12 @@ Full developer docs: **https://www.sitebeacon.ai/developers**
 | `get-lead` | free · **1** only if an email is found | Full detail for one lead, incl. contact-email enrichment (charge-on-success) |
 | `analyze-lead` | **1** | AI deficiency analysis + outreach email draft for one lead |
 | `list-searches` | free | Past searches and their stored results — reuse instead of re-searching |
+| `save-lead` | free | Save a search result into the CRM (required before find-contact / update-lead) |
+| `list-crm-leads` / `get-crm-lead` | free | Read the CRM: saved leads, statuses, outreach pipeline state |
+| `update-lead` | free | Update a lead's status, notes, or contact email |
+| `find-contact` | **1** on email found · **2** social hunt (refunded on failure) | Email scrape of the lead's site, or identity-verified Facebook/Instagram discovery + a rendered honesty-gated first-touch draft. Meta sends stay human-executed. |
+| `ai-visibility` | **3** per category+city | Does an AI assistant recommend these businesses? Free re-runs for 30 days; stamps `aiMentioned` on matching saved leads |
+| `website-audit` | **2** | Full PageSpeed + AI audit with a sales pitch (slow — up to ~3 min) |
 
 ## Setup
 

@@ -38,6 +38,10 @@ export class SiteBeaconClient {
   async post(path: string, body: unknown): Promise<unknown> {
     return this.request("POST", path, body);
   }
+
+  async patch(path: string, body: unknown): Promise<unknown> {
+    return this.request("PATCH", path, body);
+  }
 }
 
 let _client: SiteBeaconClient | null = null;
