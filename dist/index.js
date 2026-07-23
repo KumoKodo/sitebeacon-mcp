@@ -68,10 +68,10 @@ function getApiClient() {
 function registerSearchLeads(server2) {
   server2.tool(
     "search-leads",
-    "Search for scored local-business leads by category and location (worldwide). Costs 2 credits, refunded if the search fails. Returns businesses with lead score/grade, opportunity+fit insight, website status (HAS_WEBSITE | NO_WEBSITE | THIRD_PARTY), detected tech stack and ad platforms, Google Business Profile issues, rating/review data, and phone numbers from GBP. The response includes a searchId — pass it to get-lead / analyze-lead / list-searches to reuse these results without paying for a new search.",
+    "Search for scored local-business leads by category and location (worldwide). Costs 2 credits, refunded if the search fails. Returns businesses with lead score/grade, opportunity+fit insight, website status (HAS_WEBSITE | NO_WEBSITE | THIRD_PARTY), detected tech stack and ad platforms, Google Business Profile issues, rating/review data, and phone numbers from GBP. The response includes a searchId \u2014 pass it to get-lead / analyze-lead / list-searches to reuse these results without paying for a new search.",
     {
       keyword: z2.string().describe('Business category to search, e.g. "auto repair"'),
-      location: z2.string().describe('Where to search: a ZIP/postal code ("78401") or freeform city ("Corpus Christi, TX", "Madrid, Spain") — worldwide, pair non-US postal codes with the `country` param'),
+      location: z2.string().describe('Where to search: a ZIP/postal code ("78401") or freeform city ("Corpus Christi, TX", "Madrid, Spain") \u2014 worldwide, pair non-US postal codes with the `country` param'),
       searchMode: z2.enum(["website", "reputation", "gmb"]).optional().describe(
         "Lead qualification mode: website = businesses with missing/third-party websites (default), reputation = low-rated businesses (combine with maxRating), gmb = incomplete Google Business Profiles"
       ),
@@ -150,7 +150,7 @@ import { z as z5 } from "zod";
 function registerListSearches(server2) {
   server2.tool(
     "list-searches",
-    "List past lead searches (free). Without searchId, returns summaries of recent searches (keyword, location, mode, result count, date). With searchId, returns that search's full stored results — the same scored businesses search-leads returned, at no credit cost. ALWAYS check here before running search-leads for a query you may have already run.",
+    "List past lead searches (free). Without searchId, returns summaries of recent searches (keyword, location, mode, result count, date). With searchId, returns that search's full stored results \u2014 the same scored businesses search-leads returned, at no credit cost. ALWAYS check here before running search-leads for a query you may have already run.",
     {
       searchId: z5.string().optional().describe("Return the full stored results of this specific past search"),
       limit: z5.number().int().min(1).max(100).optional().describe("Max number of search summaries to return (default 20)")
@@ -176,7 +176,7 @@ function registerTools(server2) {
 // src/index.ts
 var server = new McpServer({
   name: "sitebeacon",
-  version: "0.2.0"
+  version: "0.2.1"
 });
 registerTools(server);
 var transport = new StdioServerTransport();
