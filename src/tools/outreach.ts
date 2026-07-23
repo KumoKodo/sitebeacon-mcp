@@ -38,12 +38,18 @@ export function registerOutreachTools(server: McpServer) {
       "all of your saved leads matching that category+city.",
     {
       category: z.string().describe('Business category, e.g. "pet grooming"'),
-      city: z.string().describe('City, e.g. "Corpus Christi, TX"'),
+      city: z.string().describe('City, e.g. "Corpus Christi, TX" or "Trieste"'),
+      language: z
+        .string()
+        .optional()
+        .describe(
+          'Language the simulated customer asks in, e.g. "Italian" — a Trieste customer asking in Italian gets a different answer set than an English query. Defaults to the account\'s outreach-language setting, else English. Each language is cached separately.'
+        ),
       teamId: z.string().optional().describe("Charge a team credit pool instead of personal credits (must be a member)"),
     },
-    async ({ category, city, teamId }) => {
+    async ({ category, city, language, teamId }) => {
       const client = getApiClient();
-      return asText(await client.post("/api/outreach/aivis", { category, city, teamId }));
+      return asText(await client.post("/api/outreach/aivis", { category, city, language, teamId }));
     }
   );
 

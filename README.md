@@ -16,7 +16,7 @@ Full developer docs: **https://www.sitebeacon.ai/developers**
 | `list-crm-leads` / `get-crm-lead` | free | Read the CRM: saved leads, statuses, outreach pipeline state |
 | `update-lead` | free | Update a lead's status, notes, or contact email |
 | `find-contact` | **1** on email found · **2** social hunt (refunded on failure) | Email scrape of the lead's site, or identity-verified Facebook/Instagram discovery + a rendered honesty-gated first-touch draft. Meta sends stay human-executed. |
-| `ai-visibility` | **3** per category+city | Does an AI assistant recommend these businesses? Free re-runs for 30 days; stamps `aiMentioned` on matching saved leads |
+| `ai-visibility` | **3** per category+city+language | Does an AI assistant recommend these businesses? Ask in any language (a Trieste customer asks in Italian — different answer set). Free re-runs for 30 days; stamps `aiMentioned` on matching saved leads |
 | `website-audit` | **2** | Full PageSpeed + AI audit with a sales pitch (slow — up to ~3 min) |
 
 ## Setup
