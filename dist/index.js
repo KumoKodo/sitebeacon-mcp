@@ -280,6 +280,18 @@ function registerOutreachTools(server2) {
     }
   );
   server2.tool(
+    "set-lead-status",
+    "Record outreach status on a saved lead (free) \u2014 the write half of compliance. Actions: 'sent' (logs a touch + schedules the follow-up cadence), 'replied' (stops the cadence), 'no-thanks' (adds a PERMANENT do-not-contact suppression \u2014 the lead can never be drafted or hunted again, in any channel, agent or UI), 'clear' (undo sent/replied; does NOT un-suppress). Always record 'no-thanks' the moment a prospect objects.",
+    {
+      leadId: z7.string().describe("The CRM lead id (team access is derived from the lead)"),
+      action: z7.enum(["sent", "replied", "no-thanks", "clear"]).describe("The status to record")
+    },
+    async ({ leadId, action }) => {
+      const client = getApiClient();
+      return asText2(await client.post("/api/outreach/status", { leadId, action }));
+    }
+  );
+  server2.tool(
     "website-audit",
     "Run a full website audit for a lead with a real site (2 credits): Google PageSpeed metrics (performance/SEO/accessibility/best practices), critical issues, opportunities, and a ready-to-use sales pitch. Slow \u2014 PageSpeed loads the site twice, allow up to 3 minutes.",
     {
@@ -313,7 +325,7 @@ function registerTools(server2) {
 // src/index.ts
 var server = new McpServer({
   name: "sitebeacon",
-  version: "0.3.2"
+  version: "0.3.3"
 });
 registerTools(server);
 var transport = new StdioServerTransport();

@@ -54,6 +54,25 @@ export function registerOutreachTools(server: McpServer) {
   );
 
   server.tool(
+    "set-lead-status",
+    "Record outreach status on a saved lead (free) — the write half of compliance. Actions: " +
+      "'sent' (logs a touch + schedules the follow-up cadence), 'replied' (stops the cadence), " +
+      "'no-thanks' (adds a PERMANENT do-not-contact suppression — the lead can never be drafted or " +
+      "hunted again, in any channel, agent or UI), 'clear' (undo sent/replied; does NOT un-suppress). " +
+      "Always record 'no-thanks' the moment a prospect objects.",
+    {
+      leadId: z.string().describe("The CRM lead id (team access is derived from the lead)"),
+      action: z
+        .enum(["sent", "replied", "no-thanks", "clear"])
+        .describe("The status to record"),
+    },
+    async ({ leadId, action }) => {
+      const client = getApiClient();
+      return asText(await client.post("/api/outreach/status", { leadId, action }));
+    }
+  );
+
+  server.tool(
     "website-audit",
     "Run a full website audit for a lead with a real site (2 credits): Google PageSpeed metrics " +
       "(performance/SEO/accessibility/best practices), critical issues, opportunities, and a " +
