@@ -1,5 +1,7 @@
 # SiteBeacon MCP Server
 
+[![npm](https://img.shields.io/npm/v/%40kumokodo%2Fsitebeacon-mcp)](https://www.npmjs.com/package/@kumokodo/sitebeacon-mcp)
+
 Drive [SiteBeacon](https://www.sitebeacon.ai)'s AI lead-gen engine from Claude Code, Claude Desktop, or any MCP-capable agent. This is a stdio MCP server that runs on your machine — every tool call hits the SiteBeacon API with your personal API key, and credits are charged exactly like web-app usage (same prices, same pools).
 
 Full developer docs: **https://www.sitebeacon.ai/developers**
@@ -20,7 +22,7 @@ Full developer docs: **https://www.sitebeacon.ai/developers**
 **2. Add the server to Claude Code:**
 
 ```sh
-claude mcp add sitebeacon -e SITEBEACON_API_KEY=sbk_your_key_here -- npx -y github:samwsimpson/sitebeacon-mcp
+claude mcp add sitebeacon -e SITEBEACON_API_KEY=sbk_your_key_here -- npx -y @kumokodo/sitebeacon-mcp
 ```
 
 Or in `.mcp.json` / Claude Desktop config:
@@ -30,7 +32,7 @@ Or in `.mcp.json` / Claude Desktop config:
   "mcpServers": {
     "sitebeacon": {
       "command": "npx",
-      "args": ["-y", "github:samwsimpson/sitebeacon-mcp"],
+      "args": ["-y", "@kumokodo/sitebeacon-mcp"],
       "env": {
         "SITEBEACON_API_KEY": "sbk_your_key_here"
       }
@@ -65,5 +67,9 @@ npm install
 npm run build   # emits dist/index.js
 npm run dev     # run from source
 ```
+
+## Releasing (maintainers)
+
+Publishing is automated via npm Trusted Publishing: bump the version in `package.json`, push, then tag `vX.Y.Z` and push the tag — `.github/workflows/publish.yml` builds and publishes with provenance.
 
 MIT © KumoKodo
