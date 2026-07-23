@@ -1,0 +1,43 @@
+name: Publish to npm
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm-publish
+    permissions:
+      contents: read
+      id-token: write # OIDC for npm Trusted Publishing
+    steps:
+      - uses: actions/checkout@v4
+
+      # NOTE: deliberately NO `registry-url` here — setup-node would write
+      # an .npmrc with an empty _authToken placeholder that breaks the npm
+      # CLI's OIDC auth precedence (publishes anonymously → opaque 404).
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Trusted Publishing OIDC negotiation shipped in npm 11.5; older CLIs
+      # sign provenance but publish anonymously (same opaque 404). Fail loud
+      # if the floor ever regresses.
+      - name: Update npm (Trusted Publishing needs >= 11.5)
+        run: |
+          npm install -g npm@latest
+          v=$(npm --version)
+          major=${v%%.*}; rest=${v#*.}; minor=${rest%%.*}
+          if [ "$major" -lt 11 ] || { [ "$major" -eq 11 ] && [ "$minor" -lt 5 ]; }; then
+            echo "npm $v is too old for Trusted Publishing (needs >= 11.5)"; exit 1
+          fi
+
+      - name: Install
+        run: npm install --no-audit --no-fund
+
+      # prepublishOnly runs the tsup build, so dist/ is always fresh.
+      # --provenance is allowed because this repo is public.
+      - name: Publish
+        run: npm publish --access public --provenance
