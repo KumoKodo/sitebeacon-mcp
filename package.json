@@ -1,0 +1,33 @@
+{
+  "name": "@kumokodo/sitebeacon-mcp",
+  "version": "0.2.0",
+  "description": "MCP server for SiteBeacon — drive the AI lead-gen engine (search, analyze, enrich) from Claude Code or any MCP-capable agent.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "sitebeacon-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/samwsimpson/sitebeacon-mcp.git"
+  },
+  "homepage": "https://www.sitebeacon.ai/developers",
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsx src/index.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "tsup": "^8.4.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.0"
+  }
+}
