@@ -12,7 +12,7 @@ export function registerOutreachTools(server: McpServer) {
     "Run SiteBeacon's Find Contact hunt on a saved CRM lead (save-lead first). For leads WITH a " +
       "real website: free PageSpeed scoring + track routing, then an email scrape of their site " +
       "(1 credit ONLY if an email is found), falling back to the social hunt. For leads with NO " +
-      "website / a third-party page: social discovery (2 credits, refunded on failure) — finds " +
+      "website / a third-party page: social discovery (3 credits, refunded on failure) — finds " +
       "their Facebook/Instagram identity-matched against their Google listing, plus any real " +
       "unlinked website. Returns contact channels and a rendered, honesty-gated first-touch " +
       "message. NOTE: Facebook/Instagram sends are always human-executed (Meta terms) — the " +

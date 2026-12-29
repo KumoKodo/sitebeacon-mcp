@@ -8,7 +8,8 @@ Full developer docs: **https://www.sitebeacon.ai/developers**
 
 | Tool | Credits | What it does |
 |---|---|---|
-| `search-leads` | **2** (refunded on failure) | Category + location (any city or postal code, worldwide) → scored leads with website status, tech stack, GBP issues, ratings, phone numbers |
+| `search-leads` | **1** per preview page (default) · **2** with `detail: "full"` | Category + location (any city or postal code, worldwide). Preview: up to 20 businesses a page (name, address, rating, reviews), page on with `offset`. Full: 20 scored leads with website status, tech stack, GBP issues, ratings, phone numbers |
+| `enrich-leads` | **1** per lead delivered | Turn chosen preview rows into fully scored leads (website status, phone, hours, score, GBP issues). Pass the preview's keyword, radius, mode and `location.lat`/`lng` |
 | `get-lead` | free · **1** only if an email is found | Full detail for one lead, incl. contact-email enrichment (charge-on-success) |
 | `analyze-lead` | **1** | AI deficiency analysis + outreach email draft for one lead |
 | `list-searches` | free | Past searches and their stored results — reuse instead of re-searching |

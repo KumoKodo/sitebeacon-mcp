@@ -5,12 +5,16 @@ import { getApiClient } from "../api-client.js";
 export function registerSearchLeads(server: McpServer) {
   server.tool(
     "search-leads",
-    "Search for scored local-business leads by category and location (worldwide). Costs 2 credits, refunded if the search fails. " +
-      "Returns businesses with lead score/grade, opportunity+fit insight, website status " +
-      "(HAS_WEBSITE | NO_WEBSITE | THIRD_PARTY), detected tech stack and ad platforms, " +
-      "Google Business Profile issues, rating/review data, and phone numbers from GBP. " +
-      "The response includes a searchId — pass it to get-lead / analyze-lead / list-searches " +
-      "to reuse these results without paying for a new search.",
+    "Search for local-business leads by category and location (worldwide). Two levels of detail:\n" +
+      "- detail=\"preview\" (default): 1 credit for up to 20 businesses per page with name, address, " +
+      "rating, review count and coordinates, worst-rated first. Page on with `offset` (0, 20, 40; Google " +
+      "stops at 60). Then call enrich-leads with the place_ids worth a closer look (1 credit each). " +
+      "Cheapest way to cover a market. Refunded if the page is empty.\n" +
+      "- detail=\"full\": 2 credits for up to 20 fully scored leads: lead score/grade, opportunity+fit insight, " +
+      "website status (HAS_WEBSITE | NO_WEBSITE | THIRD_PARTY), tech stack, ad platforms, Google Business " +
+      "Profile issues and GBP phone numbers. Refunded if the search fails. An identical full search within " +
+      "24 hours is free.\n" +
+      "Full results and enriched leads come with a searchId for get-lead / analyze-lead / list-searches.",
     {
       keyword: z.string().describe('Business category to search, e.g. "auto repair"'),
       location: z
@@ -42,8 +46,19 @@ export function registerSearchLeads(server: McpServer) {
         .string()
         .optional()
         .describe("Charge a team credit pool instead of personal credits (must be a member)"),
+      detail: z
+        .enum(["preview", "full"])
+        .optional()
+        .describe('"preview" (default, 1 credit a page, enrich chosen rows with enrich-leads) or "full" (2 credits, 20 scored leads)'),
+      offset: z
+        .number()
+        .int()
+        .min(0)
+        .max(59)
+        .optional()
+        .describe("Preview only: rows to skip. Use the nextOffset from the previous page (0, 20, 40)."),
     },
-    async ({ keyword, location, searchMode, radiusMeters, maxRating, country, teamId }) => {
+    async ({ keyword, location, searchMode, radiusMeters, maxRating, country, teamId, detail, offset }) => {
       const client = getApiClient();
       const result = await client.post("/api/agent/search", {
         keyword,
@@ -53,6 +68,8 @@ export function registerSearchLeads(server: McpServer) {
         maxRating,
         country,
         teamId,
+        detail: detail ?? "preview",
+        offset,
       });
       return {
         content: [{ type: "text" as const, text: JSON.stringify(result, null, 2) }],
